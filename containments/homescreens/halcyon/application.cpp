@@ -50,7 +50,7 @@ Application *Application::fromJson(QJsonObject &obj, QObject *parent)
 QJsonObject Application::toJson()
 {
     QJsonObject obj;
-    obj[QStringLiteral("type")] = "application";
+    obj[QStringLiteral("type")] = QStringLiteral("application");
     obj[QStringLiteral("storageId")] = m_storageId;
     return obj;
 }

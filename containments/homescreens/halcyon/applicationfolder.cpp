@@ -30,7 +30,7 @@ ApplicationFolder *ApplicationFolder::fromJson(QJsonObject &obj, QObject *parent
 QJsonObject ApplicationFolder::toJson()
 {
     QJsonObject obj;
-    obj[QStringLiteral("type")] = "folder";
+    obj[QStringLiteral("type")] = QStringLiteral("folder");
     obj[QStringLiteral("name")] = m_name;
 
     QJsonArray arr;
