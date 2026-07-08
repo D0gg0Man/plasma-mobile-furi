@@ -34,6 +34,7 @@ MobileShellSettings::MobileShellSettings(QObject *parent)
             Q_EMIT animationsEnabledChanged();
             Q_EMIT dateInStatusBarChanged();
             Q_EMIT statusBarScaleFactorChanged();
+            Q_EMIT statusBarClockLeftMarginChanged();
             Q_EMIT showBatteryPercentageChanged();
             Q_EMIT navigationPanelEnabledChanged();
             Q_EMIT gesturePanelEnabledChanged();
@@ -118,6 +119,19 @@ void MobileShellSettings::setStatusBarScaleFactor(float statusBarScaleFactor)
 {
     auto group = KConfigGroup{m_config, GENERAL_CONFIG_GROUP};
     group.writeEntry("statusBarScaleFactor", statusBarScaleFactor, KConfigGroup::Notify);
+    m_config->sync();
+}
+
+int MobileShellSettings::statusBarClockLeftMargin() const
+{
+    auto group = KConfigGroup{m_config, GENERAL_CONFIG_GROUP};
+    return group.readEntry("statusBarClockLeftMargin", 0);
+}
+
+void MobileShellSettings::setStatusBarClockLeftMargin(int margin)
+{
+    auto group = KConfigGroup{m_config, GENERAL_CONFIG_GROUP};
+    group.writeEntry("statusBarClockLeftMargin", margin, KConfigGroup::Notify);
     m_config->sync();
 }
 

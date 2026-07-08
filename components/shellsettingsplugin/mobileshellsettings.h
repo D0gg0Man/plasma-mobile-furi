@@ -32,6 +32,7 @@ class MobileShellSettings : public QObject
     // status bar
     Q_PROPERTY(bool dateInStatusBar READ dateInStatusBar WRITE setDateInStatusBar NOTIFY dateInStatusBarChanged)
     Q_PROPERTY(float statusBarScaleFactor READ statusBarScaleFactor WRITE setStatusBarScaleFactor NOTIFY statusBarScaleFactorChanged)
+    Q_PROPERTY(int statusBarClockLeftMargin READ statusBarClockLeftMargin WRITE setStatusBarClockLeftMargin NOTIFY statusBarClockLeftMarginChanged)
     Q_PROPERTY(bool showBatteryPercentage READ showBatteryPercentage WRITE setShowBatteryPercentage NOTIFY showBatteryPercentageChanged)
 
     // navigation panel
@@ -144,6 +145,19 @@ public:
      * @param statusBarScaleFactor Scale factor for status bar height.
      */
     void setStatusBarScaleFactor(float statusBarScaleFactor);
+
+    /**
+     * Extra left margin (px) for the status bar clock, so it clears a
+     * front camera cutout. Device specific, defaults to 0.
+     */
+    int statusBarClockLeftMargin() const;
+
+    /**
+     * Set the extra left margin for the status bar clock.
+     *
+     * @param margin Margin in pixels.
+     */
+    void setStatusBarClockLeftMargin(int margin);
 
     /**
      * Whether the battery percentage is shown in the status bar.
@@ -303,6 +317,7 @@ Q_SIGNALS:
     void animationsEnabledChanged();
     void dateInStatusBarChanged();
     void statusBarScaleFactorChanged();
+    void statusBarClockLeftMarginChanged();
     void showBatteryPercentageChanged();
     void taskSwitcherPreviewsEnabledChanged();
     void actionDrawerTopLeftModeChanged();

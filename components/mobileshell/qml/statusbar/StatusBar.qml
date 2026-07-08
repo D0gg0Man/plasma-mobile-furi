@@ -21,6 +21,7 @@ import org.kde.plasma.components 3.0 as PlasmaComponents
 import org.kde.kitemmodels as KItemModels
 import org.kde.plasma.private.mobileshell as MobileShell
 import org.kde.plasma.private.mobileshell.shellsettingsplugin as ShellSettings
+import org.kde.plasma.private.mobileshell.shellsettingsplugin as ShellSettings
 import org.kde.plasma.private.mobileshell.state as MobileShellState
 
 Item {
@@ -102,6 +103,8 @@ Item {
                 ClockText {
                     visible: root.showTime
                     Layout.fillHeight: true
+                    // clear a front camera cutout (device specific, default 0)
+                    Layout.leftMargin: ShellSettings.Settings.statusBarClockLeftMargin
                     fontPixelSize: textPixelSize
                     clockSource: clockSource
                 }
