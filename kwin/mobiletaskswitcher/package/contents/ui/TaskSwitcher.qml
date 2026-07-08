@@ -577,6 +577,10 @@ FocusScope {
             rightCornerAction: MobileShell.NavigationPanelAction {
                 visible: false
             }
+
+            leftCornerAction: MobileShell.NavigationPanelAction {
+                visible: false
+            }
         }
     }
 
